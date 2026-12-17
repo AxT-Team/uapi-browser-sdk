@@ -43,6 +43,12 @@ import type {
   PostImageFrombase64400Response,
   PostImageFrombase64500Response,
   PostImageFrombase64Request,
+  PostImageMatting200Response,
+  PostImageMatting400Response,
+  PostImageMatting413Response,
+  PostImageMatting415Response,
+  PostImageMatting502Response,
+  PostImageMatting503Response,
   PostImageMotou400Response,
   PostImageMotou500Response,
   PostImageNsfw200Response,
@@ -118,6 +124,18 @@ import {
     PostImageFrombase64500ResponseToJSON,
     PostImageFrombase64RequestFromJSON,
     PostImageFrombase64RequestToJSON,
+    PostImageMatting200ResponseFromJSON,
+    PostImageMatting200ResponseToJSON,
+    PostImageMatting400ResponseFromJSON,
+    PostImageMatting400ResponseToJSON,
+    PostImageMatting413ResponseFromJSON,
+    PostImageMatting413ResponseToJSON,
+    PostImageMatting415ResponseFromJSON,
+    PostImageMatting415ResponseToJSON,
+    PostImageMatting502ResponseFromJSON,
+    PostImageMatting502ResponseToJSON,
+    PostImageMatting503ResponseFromJSON,
+    PostImageMatting503ResponseToJSON,
     PostImageMotou400ResponseFromJSON,
     PostImageMotou400ResponseToJSON,
     PostImageMotou500ResponseFromJSON,
@@ -166,6 +184,7 @@ export interface GetImageBingDailyRequest {
     date?: string;
     random?: boolean;
     resolution?: GetImageBingDailyResolutionEnum;
+    market?: GetImageBingDailyMarketEnum;
     format?: GetImageBingDailyFormatEnum;
 }
 
@@ -215,6 +234,20 @@ export interface PostImageDecodeRequest {
 
 export interface PostImageFrombase64OperationRequest {
     postImageFrombase64Request: PostImageFrombase64Request;
+}
+
+export interface PostImageMattingRequest {
+    backgroundColor?: string;
+    featherPx?: number;
+    file?: Blob;
+    imageBase64?: string;
+    imageName?: string;
+    jpegQuality?: number;
+    model?: PostImageMattingModelEnum;
+    outFormat?: PostImageMattingOutFormatEnum;
+    output?: PostImageMattingOutputEnum;
+    threshold?: number;
+    url?: string;
 }
 
 export interface PostImageMotouRequest {
@@ -307,7 +340,7 @@ export class ImageApi extends runtime.BaseAPI {
     }
 
     /**
-     * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+     * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
      * 获取必应每日壁纸
      */
     async getImageBingDailyRaw(requestParameters: GetImageBingDailyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Blob>> {
@@ -323,6 +356,10 @@ export class ImageApi extends runtime.BaseAPI {
 
         if (requestParameters['resolution'] != null) {
             queryParameters['resolution'] = requestParameters['resolution'];
+        }
+
+        if (requestParameters['market'] != null) {
+            queryParameters['market'] = requestParameters['market'];
         }
 
         if (requestParameters['format'] != null) {
@@ -345,7 +382,7 @@ export class ImageApi extends runtime.BaseAPI {
     }
 
     /**
-     * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。
+     * 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 `format=json` 获取元数据，或者传 `format=redirect` 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 `date` 查询指定日期的壁纸 - 可以传 `resolution` 选择 `4k` 或 `1080` - 可以传 `format` 控制返回图片、JSON 或 302 跳转 - 当传 `format=json` 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `format` 默认是 `image`。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
      * 获取必应每日壁纸
      */
     async getImageBingDaily(requestParameters: GetImageBingDailyRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
@@ -354,7 +391,7 @@ export class ImageApi extends runtime.BaseAPI {
     }
 
     /**
-     * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+     * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
      * 查询必应壁纸历史
      */
     async getImageBingDailyHistoryRaw(requestParameters: GetImageBingDailyHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetImageBingDailyHistory200Response>> {
@@ -392,7 +429,7 @@ export class ImageApi extends runtime.BaseAPI {
     }
 
     /**
-     * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+     * 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 `date` 精确查询某一天，命中后只返回 1 条数据 - 不传 `date` 时，按时间倒序分页返回历史列表 - 可以传 `resolution` 让 `image_url` 直接对应 `4k` 或 `1080` - 可以传 `page` 和 `page_size` 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 `resolution` 默认是 `4k`。 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。 当传了 `date` 以后，`page` 和 `page_size` 不生效。  > 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
      * 查询必应壁纸历史
      */
     async getImageBingDailyHistory(requestParameters: GetImageBingDailyHistoryRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetImageBingDailyHistory200Response> {
@@ -747,6 +784,98 @@ export class ImageApi extends runtime.BaseAPI {
     }
 
     /**
+     * 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+     * 图片抠图（背景移除）
+     */
+    async postImageMattingRaw(requestParameters: PostImageMattingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostImageMatting200Response>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const consumes: runtime.Consume[] = [
+            { contentType: 'multipart/form-data' },
+        ];
+        // @ts-ignore: canConsumeForm may be unused
+        const canConsumeForm = runtime.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): any };
+        let useForm = false;
+        // use FormData to transmit files using content-type "multipart/form-data"
+        useForm = canConsumeForm;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new URLSearchParams();
+        }
+
+        if (requestParameters['backgroundColor'] != null) {
+            formParams.append('background_color', requestParameters['backgroundColor'] as any);
+        }
+
+        if (requestParameters['featherPx'] != null) {
+            formParams.append('feather_px', requestParameters['featherPx'] as any);
+        }
+
+        if (requestParameters['file'] != null) {
+            formParams.append('file', requestParameters['file'] as any);
+        }
+
+        if (requestParameters['imageBase64'] != null) {
+            formParams.append('image_base64', requestParameters['imageBase64'] as any);
+        }
+
+        if (requestParameters['imageName'] != null) {
+            formParams.append('image_name', requestParameters['imageName'] as any);
+        }
+
+        if (requestParameters['jpegQuality'] != null) {
+            formParams.append('jpeg_quality', requestParameters['jpegQuality'] as any);
+        }
+
+        if (requestParameters['model'] != null) {
+            formParams.append('model', requestParameters['model'] as any);
+        }
+
+        if (requestParameters['outFormat'] != null) {
+            formParams.append('out_format', requestParameters['outFormat'] as any);
+        }
+
+        if (requestParameters['output'] != null) {
+            formParams.append('output', requestParameters['output'] as any);
+        }
+
+        if (requestParameters['threshold'] != null) {
+            formParams.append('threshold', requestParameters['threshold'] as any);
+        }
+
+        if (requestParameters['url'] != null) {
+            formParams.append('url', requestParameters['url'] as any);
+        }
+
+
+        let urlPath = `/image/matting`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostImageMatting200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。 - **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+     * 图片抠图（背景移除）
+     */
+    async postImageMatting(requestParameters: PostImageMattingRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostImageMatting200Response> {
+        const response = await this.postImageMattingRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * 除了使用QQ头像，你还可以通过上传自己的图片或提供图片URL来制作独一无二的摸摸头GIF。  ## 功能概述 此接口通过POST方法，支持两种方式生成GIF： 1.  **图片URL**：在表单中提供 `image_url` 字段。 2.  **上传图片**：在表单中上传 `file` 文件。  ## 使用须知 - **响应格式**：接口成功时直接返回 `image/gif` 格式的二进制数据。 - **参数优先级**：如果同时提供了 `image_url` 和上传的 `file` 文件，系统将 **优先使用 `image_url`**。 - **背景颜色**：同样支持 `bg_color` 表单字段来控制GIF背景。
      * 生成摸摸头GIF
      */
@@ -1068,6 +1197,24 @@ export type GetImageBingDailyResolutionEnum = typeof GetImageBingDailyResolution
 /**
  * @export
  */
+export const GetImageBingDailyMarketEnum = {
+    ZhCn: 'zh-CN',
+    EnUs: 'en-US',
+    JaJp: 'ja-JP',
+    EnGb: 'en-GB',
+    DeDe: 'de-DE',
+    EnCa: 'en-CA',
+    EnIn: 'en-IN',
+    FrFr: 'fr-FR',
+    FrCa: 'fr-CA',
+    ItIt: 'it-IT',
+    EsEs: 'es-ES',
+    PtBr: 'pt-BR'
+} as const;
+export type GetImageBingDailyMarketEnum = typeof GetImageBingDailyMarketEnum[keyof typeof GetImageBingDailyMarketEnum];
+/**
+ * @export
+ */
 export const GetImageBingDailyFormatEnum = {
     Image: 'image',
     Json: 'json',
@@ -1145,6 +1292,34 @@ export const PostImageDecodeFitEnum = {
     Fill: 'fill'
 } as const;
 export type PostImageDecodeFitEnum = typeof PostImageDecodeFitEnum[keyof typeof PostImageDecodeFitEnum];
+/**
+ * @export
+ */
+export const PostImageMattingModelEnum = {
+    General: 'general',
+    Fast: 'fast',
+    Portrait: 'portrait',
+    Sharp: 'sharp'
+} as const;
+export type PostImageMattingModelEnum = typeof PostImageMattingModelEnum[keyof typeof PostImageMattingModelEnum];
+/**
+ * @export
+ */
+export const PostImageMattingOutFormatEnum = {
+    Png: 'png',
+    Webp: 'webp',
+    Jpeg: 'jpeg'
+} as const;
+export type PostImageMattingOutFormatEnum = typeof PostImageMattingOutFormatEnum[keyof typeof PostImageMattingOutFormatEnum];
+/**
+ * @export
+ */
+export const PostImageMattingOutputEnum = {
+    Cutout: 'cutout',
+    Mask: 'mask',
+    Background: 'background'
+} as const;
+export type PostImageMattingOutputEnum = typeof PostImageMattingOutputEnum[keyof typeof PostImageMattingOutputEnum];
 /**
  * @export
  */

@@ -131,12 +131,12 @@ export interface GetSocialQqUserinfo200Response {
     qq?: string;
     /**
      * QQ等级。用户隐藏时返回 null
-     * @type {number}
+     * @type {any}
      * @memberof GetSocialQqUserinfo200Response
      */
-    qqLevel?: number | null;
+    qqLevel?: any | null;
     /**
-     * 注册时间（ISO 8601格式）
+     * QQ 注册时间（ISO 8601 格式）
      * @type {string}
      * @memberof GetSocialQqUserinfo200Response
      */
@@ -148,7 +148,7 @@ export interface GetSocialQqUserinfo200Response {
      */
     sex?: string;
     /**
-     * 腾讯影视会员等级（可选）
+     * 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
      * @type {number}
      * @memberof GetSocialQqUserinfo200Response
      */

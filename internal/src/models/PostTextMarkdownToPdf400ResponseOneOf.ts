@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 主题参数错误
  * @export
  * @interface PostTextMarkdownToPdf400ResponseOneOf
  */

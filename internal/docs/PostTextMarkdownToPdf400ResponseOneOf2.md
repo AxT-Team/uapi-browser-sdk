@@ -1,6 +1,7 @@
 
 # PostTextMarkdownToPdf400ResponseOneOf2
 
+包含原始 HTML
 
 ## Properties
 
@@ -17,7 +18,7 @@ import type { PostTextMarkdownToPdf400ResponseOneOf2 } from 'uapi-browser-sdk-br
 // TODO: Update the object below with actual values
 const example = {
   "code": UNSUPPORTED_MARKDOWN,
-  "message": Markdown 图片只允许使用 data URI 或公网可访问的 http、https 地址，不支持本地文件路径,
+  "message": 当前暂不支持原始 HTML 标签，请改用标准 Markdown 语法,
 } satisfies PostTextMarkdownToPdf400ResponseOneOf2
 
 console.log(example)

@@ -56,6 +56,12 @@ export interface GetMiscHolidayCalendar200ResponseQuery {
      */
     nearbyLimit?: number;
     /**
+     * 节假日地区：CN（中国大陆）或 HK（香港）。
+     * @type {string}
+     * @memberof GetMiscHolidayCalendar200ResponseQuery
+     */
+    region?: string;
+    /**
      * 实际生效的时区。
      * @type {string}
      * @memberof GetMiscHolidayCalendar200ResponseQuery
@@ -92,6 +98,7 @@ export function GetMiscHolidayCalendar200ResponseQueryFromJSONTyped(json: any, i
         'includeNearby': json['include_nearby'] == null ? undefined : json['include_nearby'],
         'month': json['month'] == null ? undefined : json['month'],
         'nearbyLimit': json['nearby_limit'] == null ? undefined : json['nearby_limit'],
+        'region': json['region'] == null ? undefined : json['region'],
         'timezone': json['timezone'] == null ? undefined : json['timezone'],
         'year': json['year'] == null ? undefined : json['year'],
     };
@@ -114,6 +121,7 @@ export function GetMiscHolidayCalendar200ResponseQueryToJSONTyped(value?: GetMis
         'include_nearby': value['includeNearby'],
         'month': value['month'],
         'nearby_limit': value['nearbyLimit'],
+        'region': value['region'],
         'timezone': value['timezone'],
         'year': value['year'],
     };

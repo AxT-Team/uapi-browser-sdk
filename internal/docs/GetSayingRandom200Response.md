@@ -7,7 +7,7 @@
 Name | Type
 ------------ | -------------
 `author` | string
-`authorinfo` | [RandomAuthorinfo](RandomAuthorinfo.md)
+`authorinfo` | [GetSayingRandom200ResponseOneOfAuthorinfo](GetSayingRandom200ResponseOneOfAuthorinfo.md)
 `category` | string
 `content` | string
 `contentLength` | number
@@ -18,9 +18,9 @@ Name | Type
 `uuid` | string
 `currentTime` | string
 `date` | string
-`item` | [DailyRecommendMomentItem](DailyRecommendMomentItem.md)
+`item` | [GetSayingRandom200ResponseOneOf1Item](GetSayingRandom200ResponseOneOf1Item.md)
 `mode` | string
-`scene` | [DailyRecommendMomentScene](DailyRecommendMomentScene.md)
+`scene` | [GetSayingRandom200ResponseOneOf1Scene](GetSayingRandom200ResponseOneOf1Scene.md)
 `seed` | string
 `timeSegment` | string
 

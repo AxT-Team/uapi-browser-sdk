@@ -45,7 +45,7 @@ export interface GetGithubRepo200Response {
      * @type {Array<GetGithubRepo200ResponseCollaboratorsInner>}
      * @memberof GetGithubRepo200Response
      */
-    collaborators?: Array<GetGithubRepo200ResponseCollaboratorsInner> | null;
+    collaborators?: Array<GetGithubRepo200ResponseCollaboratorsInner>;
     /**
      * 创建时间（ISO 8601）。
      * @type {Date}
@@ -117,7 +117,7 @@ export interface GetGithubRepo200Response {
      * @type {GetGithubRepo200ResponseLatestRelease}
      * @memberof GetGithubRepo200Response
      */
-    latestRelease?: GetGithubRepo200ResponseLatestRelease | null;
+    latestRelease?: GetGithubRepo200ResponseLatestRelease;
     /**
      * 开源许可证名称。
      * @type {string}

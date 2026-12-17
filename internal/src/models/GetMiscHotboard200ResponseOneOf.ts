@@ -22,7 +22,7 @@ import {
 } from './GetMiscHotboard200ResponseOneOfListInner';
 
 /**
- * 
+ * 默认模式 / 时光机模式
  * @export
  * @interface GetMiscHotboard200ResponseOneOf
  */
@@ -46,7 +46,7 @@ export interface GetMiscHotboard200ResponseOneOf {
      */
     type?: string;
     /**
-     * 热榜更新时间。时光机模式下对应返回快照的更新时间。
+     * 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
      * @type {string}
      * @memberof GetMiscHotboard200ResponseOneOf
      */

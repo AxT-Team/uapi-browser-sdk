@@ -20,6 +20,8 @@ import type {
   GetDictionaryLookup200Response,
   GetDictionaryLookup404Response,
   GetDictionaryLookup502Response,
+  GetDictionarySuggest200Response,
+  GetDictionarySuggest502Response,
 } from '../models/index';
 import {
     GetDictionaryAudio404ResponseFromJSON,
@@ -32,6 +34,10 @@ import {
     GetDictionaryLookup404ResponseToJSON,
     GetDictionaryLookup502ResponseFromJSON,
     GetDictionaryLookup502ResponseToJSON,
+    GetDictionarySuggest200ResponseFromJSON,
+    GetDictionarySuggest200ResponseToJSON,
+    GetDictionarySuggest502ResponseFromJSON,
+    GetDictionarySuggest502ResponseToJSON,
 } from '../models/index';
 
 export interface GetDictionaryAudioRequest {
@@ -42,6 +48,12 @@ export interface GetDictionaryAudioRequest {
 export interface GetDictionaryLookupRequest {
     word: string;
     lang?: GetDictionaryLookupLangEnum;
+    engine?: GetDictionaryLookupEngineEnum;
+}
+
+export interface GetDictionarySuggestRequest {
+    q: string;
+    limit?: number;
 }
 
 /**
@@ -117,6 +129,10 @@ export class DictionaryApi extends runtime.BaseAPI {
             queryParameters['lang'] = requestParameters['lang'];
         }
 
+        if (requestParameters['engine'] != null) {
+            queryParameters['engine'] = requestParameters['engine'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
 
@@ -141,6 +157,52 @@ export class DictionaryApi extends runtime.BaseAPI {
         return await response.value();
     }
 
+    /**
+     * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+     * 词典推荐语
+     */
+    async getDictionarySuggestRaw(requestParameters: GetDictionarySuggestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDictionarySuggest200Response>> {
+        if (requestParameters['q'] == null) {
+            throw new runtime.RequiredError(
+                'q',
+                'Required parameter "q" was null or undefined when calling getDictionarySuggest().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['q'] != null) {
+            queryParameters['q'] = requestParameters['q'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/dictionary/suggest`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetDictionarySuggest200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+     * 词典推荐语
+     */
+    async getDictionarySuggest(requestParameters: GetDictionarySuggestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDictionarySuggest200Response> {
+        const response = await this.getDictionarySuggestRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
 
 /**
@@ -158,3 +220,10 @@ export const GetDictionaryLookupLangEnum = {
     En: 'en'
 } as const;
 export type GetDictionaryLookupLangEnum = typeof GetDictionaryLookupLangEnum[keyof typeof GetDictionaryLookupLangEnum];
+/**
+ * @export
+ */
+export const GetDictionaryLookupEngineEnum = {
+    Local: 'local'
+} as const;
+export type GetDictionaryLookupEngineEnum = typeof GetDictionaryLookupEngineEnum[keyof typeof GetDictionaryLookupEngineEnum];

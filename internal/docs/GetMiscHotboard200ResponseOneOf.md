@@ -1,6 +1,7 @@
 
 # GetMiscHotboard200ResponseOneOf
 
+默认模式 / 时光机模式
 
 ## Properties
 
@@ -21,7 +22,7 @@ const example = {
   "list": null,
   "snapshotTime": 1700000000000,
   "type": weibo,
-  "updateTime": 2026-03-20 21:39:16,
+  "updateTime": 2026-03-20T21:39:16.000Z,
 } satisfies GetMiscHotboard200ResponseOneOf
 
 console.log(example)

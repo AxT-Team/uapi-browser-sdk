@@ -17,6 +17,7 @@ Name | Type
 `groupId` | string
 `groupMemo` | string
 `groupName` | string
+`joinQrcode` | string
 `joinUrl` | string
 `lastUpdated` | string
 `maxMemberCount` | number
@@ -43,7 +44,8 @@ const example = {
   "groupId": 526357265,
   "groupMemo": 欢迎加入本群,
   "groupName": 罗小黑桌宠二群,
-  "joinUrl": http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=xxx&group_code=526357265,
+  "joinQrcode": https://uapis.cn/api/v1/image/qrcode?size=256&text=https%3A%2F%2Fqun.qq.com%2Funiversal-share%2Fshare%3Fac%3D1%26svctype%3D5%26tempid%3Dh5_group_info%26busi_data%3DeyJncm91cENvZGUiOiI1MjYzNTcyNjUifQ%253D%253D,
+  "joinUrl": https://qun.qq.com/universal-share/share?ac=1&svctype=5&tempid=h5_group_info&busi_data=eyJncm91cENvZGUiOiI1MjYzNTcyNjUifQ%3D%3D,
   "lastUpdated": 2025-10-04T12:34:56Z,
   "maxMemberCount": 500,
   "memberCount": 498,

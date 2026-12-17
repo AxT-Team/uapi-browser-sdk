@@ -12,13 +12,6 @@
  * Do not edit the class manually.
  */
 
-import type { Markdown } from './Markdown';
-import {
-    instanceOfMarkdown,
-    MarkdownFromJSON,
-    MarkdownFromJSONTyped,
-    MarkdownToJSON,
-} from './Markdown';
 import type { PostTextMarkdownToHtml400ResponseOneOf } from './PostTextMarkdownToHtml400ResponseOneOf';
 import {
     instanceOfPostTextMarkdownToHtml400ResponseOneOf,
@@ -33,13 +26,20 @@ import {
     PostTextMarkdownToHtml400ResponseOneOf1FromJSONTyped,
     PostTextMarkdownToHtml400ResponseOneOf1ToJSON,
 } from './PostTextMarkdownToHtml400ResponseOneOf1';
+import type { PostTextMarkdownToHtml400ResponseOneOf2 } from './PostTextMarkdownToHtml400ResponseOneOf2';
+import {
+    instanceOfPostTextMarkdownToHtml400ResponseOneOf2,
+    PostTextMarkdownToHtml400ResponseOneOf2FromJSON,
+    PostTextMarkdownToHtml400ResponseOneOf2FromJSONTyped,
+    PostTextMarkdownToHtml400ResponseOneOf2ToJSON,
+} from './PostTextMarkdownToHtml400ResponseOneOf2';
 
 /**
  * @type PostTextMarkdownToHtml400Response
  * 
  * @export
  */
-export type PostTextMarkdownToHtml400Response = Markdown | PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToHtml400ResponseOneOf1;
+export type PostTextMarkdownToHtml400Response = PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToHtml400ResponseOneOf1 | PostTextMarkdownToHtml400ResponseOneOf2;
 
 export function PostTextMarkdownToHtml400ResponseFromJSON(json: any): PostTextMarkdownToHtml400Response {
     return PostTextMarkdownToHtml400ResponseFromJSONTyped(json, false);
@@ -52,14 +52,14 @@ export function PostTextMarkdownToHtml400ResponseFromJSONTyped(json: any, ignore
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfMarkdown(json)) {
-        return MarkdownFromJSONTyped(json, true);
-    }
     if (instanceOfPostTextMarkdownToHtml400ResponseOneOf(json)) {
         return PostTextMarkdownToHtml400ResponseOneOfFromJSONTyped(json, true);
     }
     if (instanceOfPostTextMarkdownToHtml400ResponseOneOf1(json)) {
         return PostTextMarkdownToHtml400ResponseOneOf1FromJSONTyped(json, true);
+    }
+    if (instanceOfPostTextMarkdownToHtml400ResponseOneOf2(json)) {
+        return PostTextMarkdownToHtml400ResponseOneOf2FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -75,14 +75,14 @@ export function PostTextMarkdownToHtml400ResponseToJSONTyped(value?: PostTextMar
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfMarkdown(value)) {
-        return MarkdownToJSON(value as Markdown);
-    }
     if (instanceOfPostTextMarkdownToHtml400ResponseOneOf(value)) {
         return PostTextMarkdownToHtml400ResponseOneOfToJSON(value as PostTextMarkdownToHtml400ResponseOneOf);
     }
     if (instanceOfPostTextMarkdownToHtml400ResponseOneOf1(value)) {
         return PostTextMarkdownToHtml400ResponseOneOf1ToJSON(value as PostTextMarkdownToHtml400ResponseOneOf1);
+    }
+    if (instanceOfPostTextMarkdownToHtml400ResponseOneOf2(value)) {
+        return PostTextMarkdownToHtml400ResponseOneOf2ToJSON(value as PostTextMarkdownToHtml400ResponseOneOf2);
     }
     return {};
 }

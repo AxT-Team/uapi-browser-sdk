@@ -20,6 +20,12 @@ import { mapValues } from '../runtime';
  */
 export interface GetMiscPhoneinfo200Response {
     /**
+     * 归属城市的固定电话区号，带前导 0 的字符串（如 `010`、`0755`）。直辖市统一返回北京 `010`、上海 `021`、天津 `022`、重庆 `023`；港澳台、特殊号段或无法识别城市时返回空字符串。
+     * @type {string}
+     * @memberof GetMiscPhoneinfo200Response
+     */
+    areaCode?: string;
+    /**
      * 
      * @type {string}
      * @memberof GetMiscPhoneinfo200Response
@@ -56,6 +62,7 @@ export function GetMiscPhoneinfo200ResponseFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
+        'areaCode': json['area_code'] == null ? undefined : json['area_code'],
         'city': json['city'] == null ? undefined : json['city'],
         'province': json['province'] == null ? undefined : json['province'],
         'sp': json['sp'] == null ? undefined : json['sp'],
@@ -73,6 +80,7 @@ export function GetMiscPhoneinfo200ResponseToJSONTyped(value?: GetMiscPhoneinfo2
 
     return {
         
+        'area_code': value['areaCode'],
         'city': value['city'],
         'province': value['province'],
         'sp': value['sp'],

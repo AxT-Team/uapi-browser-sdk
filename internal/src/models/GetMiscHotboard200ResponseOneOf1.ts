@@ -22,7 +22,7 @@ import {
 } from './GetMiscHotboard200ResponseOneOf1ResultsInner';
 
 /**
- * 
+ * 搜索模式
  * @export
  * @interface GetMiscHotboard200ResponseOneOf1
  */

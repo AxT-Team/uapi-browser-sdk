@@ -6,6 +6,7 @@
 
 Name | Type
 ------------ | -------------
+`areaCode` | string
 `city` | string
 `province` | string
 `sp` | string
@@ -17,6 +18,7 @@ import type { GetMiscPhoneinfo200Response } from 'uapi-browser-sdk-browser'
 
 // TODO: Update the object below with actual values
 const example = {
+  "areaCode": 0755,
   "city": 深圳,
   "province": 广东,
   "sp": 联通,

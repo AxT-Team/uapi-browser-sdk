@@ -20,18 +20,23 @@ import { mapValues } from '../runtime';
  */
 export interface PostSensitiveWordAnalyzeRequest {
     /**
-     * 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
+     * 要分析的单个关键词。最长 1,000 字符。
+     * @type {string}
+     * @memberof PostSensitiveWordAnalyzeRequest
+     */
+    keyword?: string;
+    /**
+     * 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
      * @type {Array<string>}
      * @memberof PostSensitiveWordAnalyzeRequest
      */
-    keywords: Array<string>;
+    keywords?: Array<string>;
 }
 
 /**
  * Check if a given object implements the PostSensitiveWordAnalyzeRequest interface.
  */
 export function instanceOfPostSensitiveWordAnalyzeRequest(value: object): value is PostSensitiveWordAnalyzeRequest {
-    if (!('keywords' in value) || value['keywords'] === undefined) return false;
     return true;
 }
 
@@ -45,7 +50,8 @@ export function PostSensitiveWordAnalyzeRequestFromJSONTyped(json: any, ignoreDi
     }
     return {
         
-        'keywords': json['keywords'],
+        'keyword': json['keyword'] == null ? undefined : json['keyword'],
+        'keywords': json['keywords'] == null ? undefined : json['keywords'],
     };
 }
 
@@ -60,6 +66,7 @@ export function PostSensitiveWordAnalyzeRequestToJSONTyped(value?: PostSensitive
 
     return {
         
+        'keyword': value['keyword'],
         'keywords': value['keywords'],
     };
 }

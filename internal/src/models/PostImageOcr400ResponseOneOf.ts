@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 缺少图片来源
  * @export
  * @interface PostImageOcr400ResponseOneOf
  */

@@ -1,6 +1,7 @@
 
 # PostTextMarkdownToHtml400ResponseOneOf1
 
+缺少 Markdown 文本
 
 ## Properties
 
@@ -17,7 +18,7 @@ import type { PostTextMarkdownToHtml400ResponseOneOf1 } from 'uapi-browser-sdk-b
 // TODO: Update the object below with actual values
 const example = {
   "code": INVALID_PARAMETER,
-  "message": format 只允许 json 或 html,
+  "message": text 不能为空,
 } satisfies PostTextMarkdownToHtml400ResponseOneOf1
 
 console.log(example)

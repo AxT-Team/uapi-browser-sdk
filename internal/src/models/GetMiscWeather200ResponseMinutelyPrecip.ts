@@ -22,17 +22,23 @@ import {
 } from './GetMiscWeather200ResponseMinutelyPrecipDataInner';
 
 /**
- * 分钟级降水预报（minutely=true 时返回，仅国内城市可用，精确到2分钟）
+ * 分钟级降水预报（minutely=true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
  * @export
  * @interface GetMiscWeather200ResponseMinutelyPrecip
  */
 export interface GetMiscWeather200ResponseMinutelyPrecip {
     /**
-     * 精确到2分钟的数据点
+     * 分钟级降水数据点，相邻点间隔见 granularity_minutes
      * @type {Array<GetMiscWeather200ResponseMinutelyPrecipDataInner>}
      * @memberof GetMiscWeather200ResponseMinutelyPrecip
      */
     data?: Array<GetMiscWeather200ResponseMinutelyPrecipDataInner>;
+    /**
+     * 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+     * @type {number}
+     * @memberof GetMiscWeather200ResponseMinutelyPrecip
+     */
+    granularityMinutes?: number;
     /**
      * 降水描述
      * @type {string}
@@ -65,6 +71,7 @@ export function GetMiscWeather200ResponseMinutelyPrecipFromJSONTyped(json: any, 
     return {
         
         'data': json['data'] == null ? undefined : ((json['data'] as Array<any>).map(GetMiscWeather200ResponseMinutelyPrecipDataInnerFromJSON)),
+        'granularityMinutes': json['granularity_minutes'] == null ? undefined : json['granularity_minutes'],
         'summary': json['summary'] == null ? undefined : json['summary'],
         'updateTime': json['update_time'] == null ? undefined : json['update_time'],
     };
@@ -82,6 +89,7 @@ export function GetMiscWeather200ResponseMinutelyPrecipToJSONTyped(value?: GetMi
     return {
         
         'data': value['data'] == null ? undefined : ((value['data'] as Array<any>).map(GetMiscWeather200ResponseMinutelyPrecipDataInnerToJSON)),
+        'granularity_minutes': value['granularityMinutes'],
         'summary': value['summary'],
         'update_time': value['updateTime'],
     };

@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 任务失败
  * @export
  * @interface GetWebTomarkdownAsyncStatus200ResponseAnyOf3
  */

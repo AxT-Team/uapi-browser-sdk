@@ -12,13 +12,6 @@
  * Do not edit the class manually.
  */
 
-import type { Base64 } from './Base64';
-import {
-    instanceOfBase64,
-    Base64FromJSON,
-    Base64FromJSONTyped,
-    Base64ToJSON,
-} from './Base64';
 import type { PostImageOcr400ResponseOneOf } from './PostImageOcr400ResponseOneOf';
 import {
     instanceOfPostImageOcr400ResponseOneOf,
@@ -33,13 +26,20 @@ import {
     PostImageOcr400ResponseOneOf1FromJSONTyped,
     PostImageOcr400ResponseOneOf1ToJSON,
 } from './PostImageOcr400ResponseOneOf1';
+import type { PostImageOcr400ResponseOneOf2 } from './PostImageOcr400ResponseOneOf2';
+import {
+    instanceOfPostImageOcr400ResponseOneOf2,
+    PostImageOcr400ResponseOneOf2FromJSON,
+    PostImageOcr400ResponseOneOf2FromJSONTyped,
+    PostImageOcr400ResponseOneOf2ToJSON,
+} from './PostImageOcr400ResponseOneOf2';
 
 /**
  * @type PostImageOcr400Response
  * 
  * @export
  */
-export type PostImageOcr400Response = Base64 | PostImageOcr400ResponseOneOf | PostImageOcr400ResponseOneOf1;
+export type PostImageOcr400Response = PostImageOcr400ResponseOneOf | PostImageOcr400ResponseOneOf1 | PostImageOcr400ResponseOneOf2;
 
 export function PostImageOcr400ResponseFromJSON(json: any): PostImageOcr400Response {
     return PostImageOcr400ResponseFromJSONTyped(json, false);
@@ -52,14 +52,14 @@ export function PostImageOcr400ResponseFromJSONTyped(json: any, ignoreDiscrimina
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfBase64(json)) {
-        return Base64FromJSONTyped(json, true);
-    }
     if (instanceOfPostImageOcr400ResponseOneOf(json)) {
         return PostImageOcr400ResponseOneOfFromJSONTyped(json, true);
     }
     if (instanceOfPostImageOcr400ResponseOneOf1(json)) {
         return PostImageOcr400ResponseOneOf1FromJSONTyped(json, true);
+    }
+    if (instanceOfPostImageOcr400ResponseOneOf2(json)) {
+        return PostImageOcr400ResponseOneOf2FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -75,14 +75,14 @@ export function PostImageOcr400ResponseToJSONTyped(value?: PostImageOcr400Respon
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfBase64(value)) {
-        return Base64ToJSON(value as Base64);
-    }
     if (instanceOfPostImageOcr400ResponseOneOf(value)) {
         return PostImageOcr400ResponseOneOfToJSON(value as PostImageOcr400ResponseOneOf);
     }
     if (instanceOfPostImageOcr400ResponseOneOf1(value)) {
         return PostImageOcr400ResponseOneOf1ToJSON(value as PostImageOcr400ResponseOneOf1);
+    }
+    if (instanceOfPostImageOcr400ResponseOneOf2(value)) {
+        return PostImageOcr400ResponseOneOf2ToJSON(value as PostImageOcr400ResponseOneOf2);
     }
     return {};
 }

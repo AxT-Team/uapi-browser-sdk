@@ -281,7 +281,7 @@ export interface GetSocialBilibiliVideoinfo200Response {
      * @type {GetSocialBilibiliVideoinfo200ResponseUgcSeason}
      * @memberof GetSocialBilibiliVideoinfo200Response
      */
-    ugcSeason?: GetSocialBilibiliVideoinfo200ResponseUgcSeason | null;
+    ugcSeason?: GetSocialBilibiliVideoinfo200ResponseUgcSeason;
     /**
      * 稿件分P总数。如果是单P视频，则为1。
      * @type {number}

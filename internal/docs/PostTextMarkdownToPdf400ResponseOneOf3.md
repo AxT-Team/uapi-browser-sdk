@@ -1,6 +1,7 @@
 
 # PostTextMarkdownToPdf400ResponseOneOf3
 
+图片地址不支持
 
 ## Properties
 
@@ -17,7 +18,7 @@ import type { PostTextMarkdownToPdf400ResponseOneOf3 } from 'uapi-browser-sdk-br
 // TODO: Update the object below with actual values
 const example = {
   "code": UNSUPPORTED_MARKDOWN,
-  "message": 链接协议仅支持 http、https 或 mailto,
+  "message": Markdown 图片只允许使用 data URI 或公网可访问的 http、https 地址，不支持本地文件路径,
 } satisfies PostTextMarkdownToPdf400ResponseOneOf3
 
 console.log(example)

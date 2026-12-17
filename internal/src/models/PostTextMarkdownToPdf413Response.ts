@@ -12,13 +12,6 @@
  * Do not edit the class manually.
  */
 
-import type { Markdown } from './Markdown';
-import {
-    instanceOfMarkdown,
-    MarkdownFromJSON,
-    MarkdownFromJSONTyped,
-    MarkdownToJSON,
-} from './Markdown';
 import type { PostTextMarkdownToPdf413ResponseOneOf } from './PostTextMarkdownToPdf413ResponseOneOf';
 import {
     instanceOfPostTextMarkdownToPdf413ResponseOneOf,
@@ -26,13 +19,20 @@ import {
     PostTextMarkdownToPdf413ResponseOneOfFromJSONTyped,
     PostTextMarkdownToPdf413ResponseOneOfToJSON,
 } from './PostTextMarkdownToPdf413ResponseOneOf';
+import type { PostTextMarkdownToPdf413ResponseOneOf1 } from './PostTextMarkdownToPdf413ResponseOneOf1';
+import {
+    instanceOfPostTextMarkdownToPdf413ResponseOneOf1,
+    PostTextMarkdownToPdf413ResponseOneOf1FromJSON,
+    PostTextMarkdownToPdf413ResponseOneOf1FromJSONTyped,
+    PostTextMarkdownToPdf413ResponseOneOf1ToJSON,
+} from './PostTextMarkdownToPdf413ResponseOneOf1';
 
 /**
  * @type PostTextMarkdownToPdf413Response
  * 
  * @export
  */
-export type PostTextMarkdownToPdf413Response = Markdown | PostTextMarkdownToPdf413ResponseOneOf;
+export type PostTextMarkdownToPdf413Response = PostTextMarkdownToPdf413ResponseOneOf | PostTextMarkdownToPdf413ResponseOneOf1;
 
 export function PostTextMarkdownToPdf413ResponseFromJSON(json: any): PostTextMarkdownToPdf413Response {
     return PostTextMarkdownToPdf413ResponseFromJSONTyped(json, false);
@@ -45,11 +45,11 @@ export function PostTextMarkdownToPdf413ResponseFromJSONTyped(json: any, ignoreD
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfMarkdown(json)) {
-        return MarkdownFromJSONTyped(json, true);
-    }
     if (instanceOfPostTextMarkdownToPdf413ResponseOneOf(json)) {
         return PostTextMarkdownToPdf413ResponseOneOfFromJSONTyped(json, true);
+    }
+    if (instanceOfPostTextMarkdownToPdf413ResponseOneOf1(json)) {
+        return PostTextMarkdownToPdf413ResponseOneOf1FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -65,11 +65,11 @@ export function PostTextMarkdownToPdf413ResponseToJSONTyped(value?: PostTextMark
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfMarkdown(value)) {
-        return MarkdownToJSON(value as Markdown);
-    }
     if (instanceOfPostTextMarkdownToPdf413ResponseOneOf(value)) {
         return PostTextMarkdownToPdf413ResponseOneOfToJSON(value as PostTextMarkdownToPdf413ResponseOneOf);
+    }
+    if (instanceOfPostTextMarkdownToPdf413ResponseOneOf1(value)) {
+        return PostTextMarkdownToPdf413ResponseOneOf1ToJSON(value as PostTextMarkdownToPdf413ResponseOneOf1);
     }
     return {};
 }

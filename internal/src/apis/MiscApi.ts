@@ -166,6 +166,7 @@ export interface GetMiscHolidayCalendarRequest {
     year?: string;
     timezone?: string;
     holidayType?: GetMiscHolidayCalendarHolidayTypeEnum;
+    region?: GetMiscHolidayCalendarRegionEnum;
     includeNearby?: boolean;
     nearbyLimit?: number;
     excludePast?: boolean;
@@ -218,6 +219,7 @@ export interface GetMiscTrackingQueryRequest {
     trackingNumber: string;
     carrierCode?: string;
     phone?: string;
+    refresh?: boolean;
 }
 
 export interface GetMiscWeatherRequest {
@@ -254,7 +256,7 @@ export interface PostMiscDateDiffOperationRequest {
 export class MiscApi extends runtime.BaseAPI {
 
     /**
-     * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+     * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
      * 程序员历史事件
      */
     async getHistoryProgrammerRaw(requestParameters: GetHistoryProgrammerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetHistoryProgrammer200Response>> {
@@ -298,7 +300,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+     * 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！  ## 功能概述 这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
      * 程序员历史事件
      */
     async getHistoryProgrammer(requestParameters: GetHistoryProgrammerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetHistoryProgrammer200Response> {
@@ -307,7 +309,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+     * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
      * 程序员历史上的今天
      */
     async getHistoryProgrammerTodayRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetHistoryProgrammerToday200Response>> {
@@ -329,7 +331,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+     * 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！  ## 功能概述 这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。  ## 数据范围 收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
      * 程序员历史上的今天
      */
     async getHistoryProgrammerToday(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetHistoryProgrammerToday200Response> {
@@ -423,6 +425,10 @@ export class MiscApi extends runtime.BaseAPI {
             queryParameters['holiday_type'] = requestParameters['holidayType'];
         }
 
+        if (requestParameters['region'] != null) {
+            queryParameters['region'] = requestParameters['region'];
+        }
+
         if (requestParameters['includeNearby'] != null) {
             queryParameters['include_nearby'] = requestParameters['includeNearby'];
         }
@@ -460,7 +466,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+     * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
      * 查询热榜
      */
     async getMiscHotboardRaw(requestParameters: GetMiscHotboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMiscHotboard200Response>> {
@@ -513,7 +519,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+     * 想快速跟上网络热点？这个接口让你一网打尽各大主流平台的实时热榜/热搜！  ## 功能概述 你只需要指定一个平台类型，就能获取到该平台当前的热榜数据列表。每个热榜条目都包含标题、热度值和原始链接。非常适合用于制作信息聚合类应用或看板。  ## 三种使用模式  ### 默认模式 只传 `type` 参数，返回该平台当前的实时热榜。  ### 时光机模式 传 `type` + `time` 参数，返回指定时间附近最近可展示的历史热榜快照。  ### 搜索模式 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。  > [!NOTE] > 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
      * 查询热榜
      */
     async getMiscHotboard(requestParameters: GetMiscHotboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMiscHotboard200Response> {
@@ -643,7 +649,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+     * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
      * 查询手机归属地
      */
     async getMiscPhoneinfoRaw(requestParameters: GetMiscPhoneinfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMiscPhoneinfo200Response>> {
@@ -676,7 +682,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+     * 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。  ## 功能概述 提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
      * 查询手机归属地
      */
     async getMiscPhoneinfo(requestParameters: GetMiscPhoneinfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMiscPhoneinfo200Response> {
@@ -880,6 +886,10 @@ export class MiscApi extends runtime.BaseAPI {
             queryParameters['phone'] = requestParameters['phone'];
         }
 
+        if (requestParameters['refresh'] != null) {
+            queryParameters['refresh'] = requestParameters['refresh'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
 
@@ -905,7 +915,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+     * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
      * 查询天气
      */
     async getMiscWeatherRaw(requestParameters: GetMiscWeatherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMiscWeather200Response>> {
@@ -959,7 +969,7 @@ export class MiscApi extends runtime.BaseAPI {
     }
 
     /**
-     * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
+     * 出门前，查一下天气总是个好习惯。这个接口为你提供精准、实时的天气数据，支持国内和国际城市。  ## 功能概述 这个接口支持三种查询方式： - 可以传 `adcode`，按行政区编码查询（优先级最高） - 可以传 `city`，按城市名称查询，支持中文（`北京`）和英文（`Tokyo`） - 两个都不传时，按客户端 IP 自动定位查询  支持 `lang` 参数，可选 `zh`（默认）和 `en`，城市名翻译覆盖 7000+ 城市。  ## 可选功能模块 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据） - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据） - `hourly=true`：逐小时预报（24小时） - `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟） - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）  ## 天气字段说明 `weather` 是天气现象文本，不是固定枚举。  常见值包括：晴、多云、阴、小雨、中雨、大雨、雷阵雨、小雪、中雪、大雪、雨夹雪、雾、霾、沙尘。  如果你的业务需要稳定的天气分类，建议使用 `weather_code` 进行映射。完整的天气图标代码请参考[天气图标代码表](#enum-list)。
      * 查询天气
      */
     async getMiscWeather(requestParameters: GetMiscWeatherRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMiscWeather200Response> {
@@ -1133,54 +1143,76 @@ export type GetMiscHolidayCalendarHolidayTypeEnum = typeof GetMiscHolidayCalenda
 /**
  * @export
  */
+export const GetMiscHolidayCalendarRegionEnum = {
+    Cn: 'CN',
+    Hk: 'HK'
+} as const;
+export type GetMiscHolidayCalendarRegionEnum = typeof GetMiscHolidayCalendarRegionEnum[keyof typeof GetMiscHolidayCalendarRegionEnum];
+/**
+ * @export
+ */
 export const GetMiscHotboardTypeEnum = {
-    Bilibili: 'bilibili',
-    Acfun: 'acfun',
-    Weibo: 'weibo',
-    Zhihu: 'zhihu',
-    ZhihuDaily: 'zhihu-daily',
-    Douyin: 'douyin',
-    Xiaohongshu: 'xiaohongshu',
-    Kuaishou: 'kuaishou',
-    DoubanMovie: 'douban-movie',
-    DoubanGroup: 'douban-group',
-    Tieba: 'tieba',
-    Hupu: 'hupu',
-    Ngabbs: 'ngabbs',
-    V2ex: 'v2ex',
+    _163Hot: '163-hot',
+    _36kr: '36kr',
+    _51cto: '51cto',
     _52pojie: '52pojie',
-    Hostloc: 'hostloc',
-    Coolapk: 'coolapk',
+    Acfun: 'acfun',
     Baidu: 'baidu',
-    Thepaper: 'thepaper',
-    Toutiao: 'toutiao',
+    BaiduTieba: 'baidu-tieba',
+    Bilibili: 'bilibili',
+    Coolapk: 'coolapk',
+    Csdn: 'csdn',
+    Dgtle: 'dgtle',
+    DoubanCommunity: 'douban-community',
+    DoubanGroup: 'douban-group',
+    DoubanHotGroups: 'douban-hot-groups',
+    DoubanMovie: 'douban-movie',
+    Douyin: 'douyin',
+    Earthquake: 'earthquake',
+    FanqieFinish: 'fanqie-finish',
+    Genshin: 'genshin',
+    Github: 'github',
+    Guokr: 'guokr',
+    Hellogithub: 'hellogithub',
+    History: 'history',
+    Honkai: 'honkai',
+    Hupu: 'hupu',
+    Huxiu: 'huxiu',
+    Ifanr: 'ifanr',
+    Ithome: 'ithome',
+    IthomeXijiayi: 'ithome-xijiayi',
+    Jianshu: 'jianshu',
+    JjwxcFinish: 'jjwxc-finish',
+    Juejin: 'juejin',
+    Kuaishou: 'kuaishou',
+    Lol: 'lol',
+    NeNews: 'ne-news',
+    NeteaseMusic: 'netease-music',
+    NeteaseNews: 'netease-news',
+    Ngabbs: 'ngabbs',
+    Nodeseek: 'nodeseek',
+    NodeseekHot: 'nodeseek-hot',
+    QidianFinish: 'qidian-finish',
+    QqMusic: 'qq-music',
     QqNews: 'qq-news',
     Sina: 'sina',
     SinaNews: 'sina-news',
-    NeteaseNews: 'netease-news',
-    Huxiu: 'huxiu',
-    Ifanr: 'ifanr',
+    Smzdm: 'smzdm',
     Sspai: 'sspai',
-    Ithome: 'ithome',
-    IthomeXijiayi: 'ithome-xijiayi',
-    Juejin: 'juejin',
-    Jianshu: 'jianshu',
-    Guokr: 'guokr',
-    _36kr: '36kr',
-    _51cto: '51cto',
-    Csdn: 'csdn',
-    Nodeseek: 'nodeseek',
-    Hellogithub: 'hellogithub',
-    Lol: 'lol',
-    Genshin: 'genshin',
-    Honkai: 'honkai',
     Starrail: 'starrail',
-    NeteaseMusic: 'netease-music',
-    QqMusic: 'qq-music',
-    Weread: 'weread',
+    TencentNews: 'tencent-news',
+    Thepaper: 'thepaper',
+    Tieba: 'tieba',
+    Toutiao: 'toutiao',
+    V2ex: 'v2ex',
     Weatheralarm: 'weatheralarm',
-    Earthquake: 'earthquake',
-    History: 'history'
+    Weibo: 'weibo',
+    Weread: 'weread',
+    Xiaohongshu: 'xiaohongshu',
+    Xueqiu: 'xueqiu',
+    Yystv: 'yystv',
+    Zhihu: 'zhihu',
+    ZhihuDaily: 'zhihu-daily'
 } as const;
 export type GetMiscHotboardTypeEnum = typeof GetMiscHotboardTypeEnum[keyof typeof GetMiscHotboardTypeEnum];
 /**

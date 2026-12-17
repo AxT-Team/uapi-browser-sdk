@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 参数组合冲突
  * @export
  * @interface GetGithubUser400ResponseOneOf
  */

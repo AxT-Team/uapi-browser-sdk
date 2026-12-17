@@ -17,22 +17,56 @@ import * as runtime from '../runtime';
 import type {
   GetSaying200Response,
   GetSaying500Response,
+  GetSayingDaily200Response,
+  GetSayingList200Response,
+  GetSayingMoment200Response,
   GetSayingRandom200Response,
   GetSayingRandom400Response,
   GetSayingRandom404Response,
+  GetSayingRecommend200Response,
+  PostSayingMatch200Response,
+  PostSayingMatchRequest,
 } from '../models/index';
 import {
     GetSaying200ResponseFromJSON,
     GetSaying200ResponseToJSON,
     GetSaying500ResponseFromJSON,
     GetSaying500ResponseToJSON,
+    GetSayingDaily200ResponseFromJSON,
+    GetSayingDaily200ResponseToJSON,
+    GetSayingList200ResponseFromJSON,
+    GetSayingList200ResponseToJSON,
+    GetSayingMoment200ResponseFromJSON,
+    GetSayingMoment200ResponseToJSON,
     GetSayingRandom200ResponseFromJSON,
     GetSayingRandom200ResponseToJSON,
     GetSayingRandom400ResponseFromJSON,
     GetSayingRandom400ResponseToJSON,
     GetSayingRandom404ResponseFromJSON,
     GetSayingRandom404ResponseToJSON,
+    GetSayingRecommend200ResponseFromJSON,
+    GetSayingRecommend200ResponseToJSON,
+    PostSayingMatch200ResponseFromJSON,
+    PostSayingMatch200ResponseToJSON,
+    PostSayingMatchRequestFromJSON,
+    PostSayingMatchRequestToJSON,
 } from '../models/index';
+
+export interface GetSayingDailyRequest {
+    source?: string;
+    category?: string;
+    tag?: string;
+}
+
+export interface GetSayingListRequest {
+    source?: string;
+}
+
+export interface GetSayingMomentRequest {
+    source?: string;
+    category?: string;
+    tag?: string;
+}
 
 export interface GetSayingRandomRequest {
     mode?: GetSayingRandomModeEnum;
@@ -40,6 +74,17 @@ export interface GetSayingRandomRequest {
     source?: GetSayingRandomSourceEnum;
     category?: string;
     tag?: string;
+}
+
+export interface GetSayingRecommendRequest {
+    scene?: string;
+    source?: string;
+    category?: string;
+    tag?: string;
+}
+
+export interface PostSayingMatchOperationRequest {
+    postSayingMatchRequest: PostSayingMatchRequest;
 }
 
 /**
@@ -75,6 +120,127 @@ export class PoemApi extends runtime.BaseAPI {
      */
     async getSaying(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSaying200Response> {
         const response = await this.getSayingRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 返回与当前日期及调用凭证绑定的确定性每日语料。
+     * 每日一言
+     */
+    async getSayingDailyRaw(requestParameters: GetSayingDailyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSayingDaily200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['source'] != null) {
+            queryParameters['source'] = requestParameters['source'];
+        }
+
+        if (requestParameters['category'] != null) {
+            queryParameters['category'] = requestParameters['category'];
+        }
+
+        if (requestParameters['tag'] != null) {
+            queryParameters['tag'] = requestParameters['tag'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/saying/daily`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetSayingDaily200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 返回与当前日期及调用凭证绑定的确定性每日语料。
+     * 每日一言
+     */
+    async getSayingDaily(requestParameters: GetSayingDailyRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSayingDaily200Response> {
+        const response = await this.getSayingDailyRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 返回可用的语料库、分类与标签目录。
+     * 一言语料库目录
+     */
+    async getSayingListRaw(requestParameters: GetSayingListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSayingList200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['source'] != null) {
+            queryParameters['source'] = requestParameters['source'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/saying/list`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetSayingList200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 返回可用的语料库、分类与标签目录。
+     * 一言语料库目录
+     */
+    async getSayingList(requestParameters: GetSayingListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSayingList200Response> {
+        const response = await this.getSayingListRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 根据当前时间段自动推荐贴合心境的语料。
+     * 按当前时段推荐一言
+     */
+    async getSayingMomentRaw(requestParameters: GetSayingMomentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSayingMoment200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['source'] != null) {
+            queryParameters['source'] = requestParameters['source'];
+        }
+
+        if (requestParameters['category'] != null) {
+            queryParameters['category'] = requestParameters['category'];
+        }
+
+        if (requestParameters['tag'] != null) {
+            queryParameters['tag'] = requestParameters['tag'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/saying/moment`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetSayingMoment200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 根据当前时间段自动推荐贴合心境的语料。
+     * 按当前时段推荐一言
+     */
+    async getSayingMoment(requestParameters: GetSayingMomentRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSayingMoment200Response> {
+        const response = await this.getSayingMomentRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -126,6 +292,94 @@ export class PoemApi extends runtime.BaseAPI {
      */
     async getSayingRandom(requestParameters: GetSayingRandomRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSayingRandom200Response> {
         const response = await this.getSayingRandomRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 根据传入的场景参数（scene）推荐匹配的语料。
+     * 按场景推荐一言
+     */
+    async getSayingRecommendRaw(requestParameters: GetSayingRecommendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSayingRecommend200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['scene'] != null) {
+            queryParameters['scene'] = requestParameters['scene'];
+        }
+
+        if (requestParameters['source'] != null) {
+            queryParameters['source'] = requestParameters['source'];
+        }
+
+        if (requestParameters['category'] != null) {
+            queryParameters['category'] = requestParameters['category'];
+        }
+
+        if (requestParameters['tag'] != null) {
+            queryParameters['tag'] = requestParameters['tag'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/saying/recommend`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetSayingRecommend200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 根据传入的场景参数（scene）推荐匹配的语料。
+     * 按场景推荐一言
+     */
+    async getSayingRecommend(requestParameters: GetSayingRecommendRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSayingRecommend200Response> {
+        const response = await this.getSayingRecommendRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+     * 按文本关键词匹配一言
+     */
+    async postSayingMatchRaw(requestParameters: PostSayingMatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostSayingMatch200Response>> {
+        if (requestParameters['postSayingMatchRequest'] == null) {
+            throw new runtime.RequiredError(
+                'postSayingMatchRequest',
+                'Required parameter "postSayingMatchRequest" was null or undefined when calling postSayingMatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/saying/match`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PostSayingMatchRequestToJSON(requestParameters['postSayingMatchRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostSayingMatch200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+     * 按文本关键词匹配一言
+     */
+    async postSayingMatch(requestParameters: PostSayingMatchOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostSayingMatch200Response> {
+        const response = await this.postSayingMatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

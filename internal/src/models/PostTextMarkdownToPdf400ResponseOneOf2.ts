@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 包含原始 HTML
  * @export
  * @interface PostTextMarkdownToPdf400ResponseOneOf2
  */

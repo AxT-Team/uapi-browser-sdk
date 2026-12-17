@@ -17,6 +17,9 @@ import * as runtime from '../runtime';
 import type {
   GetGameEpicFree200Response,
   GetGameEpicFree500Response,
+  GetGameMinecraftBedrockstatus200Response,
+  GetGameMinecraftBedrockstatus400Response,
+  GetGameMinecraftBedrockstatus500Response,
   GetGameMinecraftHistoryid200Response,
   GetGameMinecraftHistoryid400Response,
   GetGameMinecraftHistoryid404Response,
@@ -43,6 +46,12 @@ import {
     GetGameEpicFree200ResponseToJSON,
     GetGameEpicFree500ResponseFromJSON,
     GetGameEpicFree500ResponseToJSON,
+    GetGameMinecraftBedrockstatus200ResponseFromJSON,
+    GetGameMinecraftBedrockstatus200ResponseToJSON,
+    GetGameMinecraftBedrockstatus400ResponseFromJSON,
+    GetGameMinecraftBedrockstatus400ResponseToJSON,
+    GetGameMinecraftBedrockstatus500ResponseFromJSON,
+    GetGameMinecraftBedrockstatus500ResponseToJSON,
     GetGameMinecraftHistoryid200ResponseFromJSON,
     GetGameMinecraftHistoryid200ResponseToJSON,
     GetGameMinecraftHistoryid400ResponseFromJSON,
@@ -84,6 +93,10 @@ import {
     GetGameSteamSummary404ResponseFromJSON,
     GetGameSteamSummary404ResponseToJSON,
 } from '../models/index';
+
+export interface GetGameMinecraftBedrockstatusRequest {
+    server: string;
+}
 
 export interface GetGameMinecraftHistoryidRequest {
     name?: string;
@@ -152,6 +165,48 @@ export class GameApi extends runtime.BaseAPI {
      */
     async getGameEpicFree(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetGameEpicFree200Response> {
         const response = await this.getGameEpicFreeRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+     * 查询 MC 基岩版服务器
+     */
+    async getGameMinecraftBedrockstatusRaw(requestParameters: GetGameMinecraftBedrockstatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetGameMinecraftBedrockstatus200Response>> {
+        if (requestParameters['server'] == null) {
+            throw new runtime.RequiredError(
+                'server',
+                'Required parameter "server" was null or undefined when calling getGameMinecraftBedrockstatus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['server'] != null) {
+            queryParameters['server'] = requestParameters['server'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/game/minecraft/bedrockstatus`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetGameMinecraftBedrockstatus200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 `online: false`，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 `latency_ms` 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+     * 查询 MC 基岩版服务器
+     */
+    async getGameMinecraftBedrockstatus(requestParameters: GetGameMinecraftBedrockstatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetGameMinecraftBedrockstatus200Response> {
+        const response = await this.getGameMinecraftBedrockstatusRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

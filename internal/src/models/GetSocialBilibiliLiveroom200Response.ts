@@ -92,7 +92,7 @@ export interface GetSocialBilibiliLiveroom200Response {
      * @type {GetSocialBilibiliLiveroom200ResponseNewPendants}
      * @memberof GetSocialBilibiliLiveroom200Response
      */
-    newPendants?: GetSocialBilibiliLiveroom200ResponseNewPendants | null;
+    newPendants?: GetSocialBilibiliLiveroom200ResponseNewPendants;
     /**
      * 直播间当前的人气值（对应你文档里的 PopularValue，不代表真实在线人数）。
      * @type {number}

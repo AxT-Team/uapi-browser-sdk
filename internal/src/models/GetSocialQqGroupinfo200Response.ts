@@ -86,7 +86,13 @@ export interface GetSocialQqGroupinfo200Response {
      */
     groupName?: string;
     /**
-     * 加群链接（QR码URL）
+     * 加群二维码图片 URL（内容同 `join_url`）
+     * @type {string}
+     * @memberof GetSocialQqGroupinfo200Response
+     */
+    joinQrcode?: string;
+    /**
+     * 加群链接
      * @type {string}
      * @memberof GetSocialQqGroupinfo200Response
      */
@@ -157,6 +163,7 @@ export function GetSocialQqGroupinfo200ResponseFromJSONTyped(json: any, ignoreDi
         'groupId': json['group_id'] == null ? undefined : json['group_id'],
         'groupMemo': json['group_memo'] == null ? undefined : json['group_memo'],
         'groupName': json['group_name'] == null ? undefined : json['group_name'],
+        'joinQrcode': json['join_qrcode'] == null ? undefined : json['join_qrcode'],
         'joinUrl': json['join_url'] == null ? undefined : json['join_url'],
         'lastUpdated': json['last_updated'] == null ? undefined : json['last_updated'],
         'maxMemberCount': json['max_member_count'] == null ? undefined : json['max_member_count'],
@@ -189,6 +196,7 @@ export function GetSocialQqGroupinfo200ResponseToJSONTyped(value?: GetSocialQqGr
         'group_id': value['groupId'],
         'group_memo': value['groupMemo'],
         'group_name': value['groupName'],
+        'join_qrcode': value['joinQrcode'],
         'join_url': value['joinUrl'],
         'last_updated': value['lastUpdated'],
         'max_member_count': value['maxMemberCount'],

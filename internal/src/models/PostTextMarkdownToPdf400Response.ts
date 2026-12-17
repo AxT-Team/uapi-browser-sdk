@@ -12,20 +12,6 @@
  * Do not edit the class manually.
  */
 
-import type { HTML } from './HTML';
-import {
-    instanceOfHTML,
-    HTMLFromJSON,
-    HTMLFromJSONTyped,
-    HTMLToJSON,
-} from './HTML';
-import type { Markdown } from './Markdown';
-import {
-    instanceOfMarkdown,
-    MarkdownFromJSON,
-    MarkdownFromJSONTyped,
-    MarkdownToJSON,
-} from './Markdown';
 import type { PostTextMarkdownToHtml400ResponseOneOf } from './PostTextMarkdownToHtml400ResponseOneOf';
 import {
     instanceOfPostTextMarkdownToHtml400ResponseOneOf,
@@ -33,6 +19,13 @@ import {
     PostTextMarkdownToHtml400ResponseOneOfFromJSONTyped,
     PostTextMarkdownToHtml400ResponseOneOfToJSON,
 } from './PostTextMarkdownToHtml400ResponseOneOf';
+import type { PostTextMarkdownToHtml400ResponseOneOf1 } from './PostTextMarkdownToHtml400ResponseOneOf1';
+import {
+    instanceOfPostTextMarkdownToHtml400ResponseOneOf1,
+    PostTextMarkdownToHtml400ResponseOneOf1FromJSON,
+    PostTextMarkdownToHtml400ResponseOneOf1FromJSONTyped,
+    PostTextMarkdownToHtml400ResponseOneOf1ToJSON,
+} from './PostTextMarkdownToHtml400ResponseOneOf1';
 import type { PostTextMarkdownToPdf400ResponseOneOf } from './PostTextMarkdownToPdf400ResponseOneOf';
 import {
     instanceOfPostTextMarkdownToPdf400ResponseOneOf,
@@ -61,13 +54,20 @@ import {
     PostTextMarkdownToPdf400ResponseOneOf3FromJSONTyped,
     PostTextMarkdownToPdf400ResponseOneOf3ToJSON,
 } from './PostTextMarkdownToPdf400ResponseOneOf3';
+import type { PostTextMarkdownToPdf400ResponseOneOf4 } from './PostTextMarkdownToPdf400ResponseOneOf4';
+import {
+    instanceOfPostTextMarkdownToPdf400ResponseOneOf4,
+    PostTextMarkdownToPdf400ResponseOneOf4FromJSON,
+    PostTextMarkdownToPdf400ResponseOneOf4FromJSONTyped,
+    PostTextMarkdownToPdf400ResponseOneOf4ToJSON,
+} from './PostTextMarkdownToPdf400ResponseOneOf4';
 
 /**
  * @type PostTextMarkdownToPdf400Response
  * 
  * @export
  */
-export type PostTextMarkdownToPdf400Response = HTML | Markdown | PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToPdf400ResponseOneOf | PostTextMarkdownToPdf400ResponseOneOf1 | PostTextMarkdownToPdf400ResponseOneOf2 | PostTextMarkdownToPdf400ResponseOneOf3;
+export type PostTextMarkdownToPdf400Response = PostTextMarkdownToHtml400ResponseOneOf | PostTextMarkdownToHtml400ResponseOneOf1 | PostTextMarkdownToPdf400ResponseOneOf | PostTextMarkdownToPdf400ResponseOneOf1 | PostTextMarkdownToPdf400ResponseOneOf2 | PostTextMarkdownToPdf400ResponseOneOf3 | PostTextMarkdownToPdf400ResponseOneOf4;
 
 export function PostTextMarkdownToPdf400ResponseFromJSON(json: any): PostTextMarkdownToPdf400Response {
     return PostTextMarkdownToPdf400ResponseFromJSONTyped(json, false);
@@ -80,14 +80,11 @@ export function PostTextMarkdownToPdf400ResponseFromJSONTyped(json: any, ignoreD
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfHTML(json)) {
-        return HTMLFromJSONTyped(json, true);
-    }
-    if (instanceOfMarkdown(json)) {
-        return MarkdownFromJSONTyped(json, true);
-    }
     if (instanceOfPostTextMarkdownToHtml400ResponseOneOf(json)) {
         return PostTextMarkdownToHtml400ResponseOneOfFromJSONTyped(json, true);
+    }
+    if (instanceOfPostTextMarkdownToHtml400ResponseOneOf1(json)) {
+        return PostTextMarkdownToHtml400ResponseOneOf1FromJSONTyped(json, true);
     }
     if (instanceOfPostTextMarkdownToPdf400ResponseOneOf(json)) {
         return PostTextMarkdownToPdf400ResponseOneOfFromJSONTyped(json, true);
@@ -100,6 +97,9 @@ export function PostTextMarkdownToPdf400ResponseFromJSONTyped(json: any, ignoreD
     }
     if (instanceOfPostTextMarkdownToPdf400ResponseOneOf3(json)) {
         return PostTextMarkdownToPdf400ResponseOneOf3FromJSONTyped(json, true);
+    }
+    if (instanceOfPostTextMarkdownToPdf400ResponseOneOf4(json)) {
+        return PostTextMarkdownToPdf400ResponseOneOf4FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -115,14 +115,11 @@ export function PostTextMarkdownToPdf400ResponseToJSONTyped(value?: PostTextMark
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfHTML(value)) {
-        return HTMLToJSON(value as HTML);
-    }
-    if (instanceOfMarkdown(value)) {
-        return MarkdownToJSON(value as Markdown);
-    }
     if (instanceOfPostTextMarkdownToHtml400ResponseOneOf(value)) {
         return PostTextMarkdownToHtml400ResponseOneOfToJSON(value as PostTextMarkdownToHtml400ResponseOneOf);
+    }
+    if (instanceOfPostTextMarkdownToHtml400ResponseOneOf1(value)) {
+        return PostTextMarkdownToHtml400ResponseOneOf1ToJSON(value as PostTextMarkdownToHtml400ResponseOneOf1);
     }
     if (instanceOfPostTextMarkdownToPdf400ResponseOneOf(value)) {
         return PostTextMarkdownToPdf400ResponseOneOfToJSON(value as PostTextMarkdownToPdf400ResponseOneOf);
@@ -135,6 +132,9 @@ export function PostTextMarkdownToPdf400ResponseToJSONTyped(value?: PostTextMark
     }
     if (instanceOfPostTextMarkdownToPdf400ResponseOneOf3(value)) {
         return PostTextMarkdownToPdf400ResponseOneOf3ToJSON(value as PostTextMarkdownToPdf400ResponseOneOf3);
+    }
+    if (instanceOfPostTextMarkdownToPdf400ResponseOneOf4(value)) {
+        return PostTextMarkdownToPdf400ResponseOneOf4ToJSON(value as PostTextMarkdownToPdf400ResponseOneOf4);
     }
     return {};
 }

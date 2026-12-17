@@ -6,16 +6,16 @@
 
 Name | Type
 ------------ | -------------
-`config` | object
-`control` | object
-`cursor` | object
-`folder` | object
+`config` | any
+`control` | any
+`cursor` | any
+`folder` | any
 `hots` | Array&lt;object&gt;
-`notice` | object
+`notice` | any
 `page` | [GetSocialBilibiliReplies200ResponsePage](GetSocialBilibiliReplies200ResponsePage.md)
 `replies` | [Array&lt;GetSocialBilibiliReplies200ResponseRepliesInner&gt;](GetSocialBilibiliReplies200ResponseRepliesInner.md)
-`top` | object
-`upper` | object
+`top` | any
+`upper` | any
 `vote` | number
 
 ## Example

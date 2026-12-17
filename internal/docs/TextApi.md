@@ -110,7 +110,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextAesDecryptRequest | 
+    // PostTextAesDecryptRequest
     postTextAesDecryptRequest: ...,
   } satisfies PostTextAesDecryptOperationRequest;
 
@@ -179,7 +179,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextAesDecryptAdvancedRequest | 
+    // PostTextAesDecryptAdvancedRequest
     postTextAesDecryptAdvancedRequest: ...,
   } satisfies PostTextAesDecryptAdvancedOperationRequest;
 
@@ -247,7 +247,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextAesEncryptRequest | 
+    // PostTextAesEncryptRequest
     postTextAesEncryptRequest: ...,
   } satisfies PostTextAesEncryptOperationRequest;
 
@@ -316,7 +316,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextAesEncryptAdvancedRequest | 
+    // PostTextAesEncryptAdvancedRequest
     postTextAesEncryptAdvancedRequest: ...,
   } satisfies PostTextAesEncryptAdvancedOperationRequest;
 
@@ -384,7 +384,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextAnalyzeRequest | 
+    // PostTextAnalyzeRequest
     postTextAnalyzeRequest: ...,
   } satisfies PostTextAnalyzeOperationRequest;
 
@@ -452,7 +452,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextBase64DecodeRequest | 
+    // PostTextBase64DecodeRequest
     postTextBase64DecodeRequest: ...,
   } satisfies PostTextBase64DecodeOperationRequest;
 
@@ -520,7 +520,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextBase64EncodeRequest | 
+    // PostTextBase64EncodeRequest
     postTextBase64EncodeRequest: ...,
   } satisfies PostTextBase64EncodeOperationRequest;
 
@@ -588,7 +588,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextConvertRequest | 
+    // PostTextConvertRequest
     postTextConvertRequest: ...,
   } satisfies PostTextConvertOperationRequest;
 
@@ -868,7 +868,7 @@ async function example() {
   const api = new TextApi();
 
   const body = {
-    // PostTextMd5VerifyRequest | 
+    // PostTextMd5VerifyRequest
     postTextMd5VerifyRequest: ...,
   } satisfies PostTextMd5VerifyOperationRequest;
 

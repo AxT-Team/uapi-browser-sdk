@@ -24,7 +24,7 @@ const example = {
   "list": null,
   "snapshotTime": 1700000000000,
   "type": weibo,
-  "updateTime": 2026-03-20 21:39:16,
+  "updateTime": 2026-03-20T21:39:16.000Z,
   "count": 0,
   "keyword": AI,
   "results": null,

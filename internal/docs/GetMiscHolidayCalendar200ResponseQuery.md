@@ -13,6 +13,7 @@ Name | Type
 `includeNearby` | boolean
 `month` | string
 `nearbyLimit` | number
+`region` | string
 `timezone` | string
 `year` | string
 
@@ -29,6 +30,7 @@ const example = {
   "includeNearby": true,
   "month": ,
   "nearbyLimit": 7,
+  "region": CN,
   "timezone": Asia/Shanghai,
   "year": ,
 } satisfies GetMiscHolidayCalendar200ResponseQuery

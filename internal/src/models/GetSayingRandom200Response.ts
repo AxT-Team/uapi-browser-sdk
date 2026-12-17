@@ -12,27 +12,27 @@
  * Do not edit the class manually.
  */
 
-import type { DailyRecommendMoment } from './DailyRecommendMoment';
+import type { GetSayingRandom200ResponseOneOf } from './GetSayingRandom200ResponseOneOf';
 import {
-    instanceOfDailyRecommendMoment,
-    DailyRecommendMomentFromJSON,
-    DailyRecommendMomentFromJSONTyped,
-    DailyRecommendMomentToJSON,
-} from './DailyRecommendMoment';
-import type { Random } from './Random';
+    instanceOfGetSayingRandom200ResponseOneOf,
+    GetSayingRandom200ResponseOneOfFromJSON,
+    GetSayingRandom200ResponseOneOfFromJSONTyped,
+    GetSayingRandom200ResponseOneOfToJSON,
+} from './GetSayingRandom200ResponseOneOf';
+import type { GetSayingRandom200ResponseOneOf1 } from './GetSayingRandom200ResponseOneOf1';
 import {
-    instanceOfRandom,
-    RandomFromJSON,
-    RandomFromJSONTyped,
-    RandomToJSON,
-} from './Random';
+    instanceOfGetSayingRandom200ResponseOneOf1,
+    GetSayingRandom200ResponseOneOf1FromJSON,
+    GetSayingRandom200ResponseOneOf1FromJSONTyped,
+    GetSayingRandom200ResponseOneOf1ToJSON,
+} from './GetSayingRandom200ResponseOneOf1';
 
 /**
  * @type GetSayingRandom200Response
  * 
  * @export
  */
-export type GetSayingRandom200Response = DailyRecommendMoment | Random;
+export type GetSayingRandom200Response = GetSayingRandom200ResponseOneOf | GetSayingRandom200ResponseOneOf1;
 
 export function GetSayingRandom200ResponseFromJSON(json: any): GetSayingRandom200Response {
     return GetSayingRandom200ResponseFromJSONTyped(json, false);
@@ -45,11 +45,11 @@ export function GetSayingRandom200ResponseFromJSONTyped(json: any, ignoreDiscrim
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfDailyRecommendMoment(json)) {
-        return DailyRecommendMomentFromJSONTyped(json, true);
+    if (instanceOfGetSayingRandom200ResponseOneOf(json)) {
+        return GetSayingRandom200ResponseOneOfFromJSONTyped(json, true);
     }
-    if (instanceOfRandom(json)) {
-        return RandomFromJSONTyped(json, true);
+    if (instanceOfGetSayingRandom200ResponseOneOf1(json)) {
+        return GetSayingRandom200ResponseOneOf1FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -65,11 +65,11 @@ export function GetSayingRandom200ResponseToJSONTyped(value?: GetSayingRandom200
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfDailyRecommendMoment(value)) {
-        return DailyRecommendMomentToJSON(value as DailyRecommendMoment);
+    if (instanceOfGetSayingRandom200ResponseOneOf(value)) {
+        return GetSayingRandom200ResponseOneOfToJSON(value as GetSayingRandom200ResponseOneOf);
     }
-    if (instanceOfRandom(value)) {
-        return RandomToJSON(value as Random);
+    if (instanceOfGetSayingRandom200ResponseOneOf1(value)) {
+        return GetSayingRandom200ResponseOneOf1ToJSON(value as GetSayingRandom200ResponseOneOf1);
     }
     return {};
 }

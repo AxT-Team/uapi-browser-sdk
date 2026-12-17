@@ -17,6 +17,12 @@ import * as runtime from '../runtime';
 import type {
   GetSearchEngines200Response,
   GetSensitiveWordAnalyzeQuery400Response,
+  PostExecutionRun200Response,
+  PostExecutionRun400Response,
+  PostExecutionRun413Response,
+  PostExecutionRun503Response,
+  PostExecutionRun504Response,
+  PostExecutionRunRequest,
   PostSearchAggregate200Response,
   PostSearchAggregate400Response,
   PostSearchAggregate401Response,
@@ -29,6 +35,7 @@ import type {
   PostSensitiveWordAnalyze429Response,
   PostSensitiveWordAnalyzeRequest,
   PostSensitiveWordQuickCheck200Response,
+  PostSensitiveWordQuickCheck413Response,
   PostSensitiveWordQuickCheckRequest,
   PostTextAnalyze400Response,
 } from '../models/index';
@@ -37,6 +44,18 @@ import {
     GetSearchEngines200ResponseToJSON,
     GetSensitiveWordAnalyzeQuery400ResponseFromJSON,
     GetSensitiveWordAnalyzeQuery400ResponseToJSON,
+    PostExecutionRun200ResponseFromJSON,
+    PostExecutionRun200ResponseToJSON,
+    PostExecutionRun400ResponseFromJSON,
+    PostExecutionRun400ResponseToJSON,
+    PostExecutionRun413ResponseFromJSON,
+    PostExecutionRun413ResponseToJSON,
+    PostExecutionRun503ResponseFromJSON,
+    PostExecutionRun503ResponseToJSON,
+    PostExecutionRun504ResponseFromJSON,
+    PostExecutionRun504ResponseToJSON,
+    PostExecutionRunRequestFromJSON,
+    PostExecutionRunRequestToJSON,
     PostSearchAggregate200ResponseFromJSON,
     PostSearchAggregate200ResponseToJSON,
     PostSearchAggregate400ResponseFromJSON,
@@ -61,6 +80,8 @@ import {
     PostSensitiveWordAnalyzeRequestToJSON,
     PostSensitiveWordQuickCheck200ResponseFromJSON,
     PostSensitiveWordQuickCheck200ResponseToJSON,
+    PostSensitiveWordQuickCheck413ResponseFromJSON,
+    PostSensitiveWordQuickCheck413ResponseToJSON,
     PostSensitiveWordQuickCheckRequestFromJSON,
     PostSensitiveWordQuickCheckRequestToJSON,
     PostTextAnalyze400ResponseFromJSON,
@@ -69,6 +90,10 @@ import {
 
 export interface GetSensitiveWordAnalyzeQueryRequest {
     keyword: string;
+}
+
+export interface PostExecutionRunOperationRequest {
+    postExecutionRunRequest: PostExecutionRunRequest;
 }
 
 export interface PostSearchAggregateOperationRequest {
@@ -162,6 +187,55 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
+     * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+     * 在线运行代码
+     */
+    async postExecutionRunRaw(requestParameters: PostExecutionRunOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostExecutionRun200Response>> {
+        if (requestParameters['postExecutionRunRequest'] == null) {
+            throw new runtime.RequiredError(
+                'postExecutionRunRequest',
+                'Required parameter "postExecutionRunRequest" was null or undefined when calling postExecutionRun().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/execution/run`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PostExecutionRunRequestToJSON(requestParameters['postExecutionRunRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostExecutionRun200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。  **第三方库运行包** 通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。  ## 使用须知 > [!IMPORTANT] > 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。  **容量限制**： - 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+     * 在线运行代码
+     */
+    async postExecutionRun(requestParameters: PostExecutionRunOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostExecutionRun200Response> {
+        const response = await this.postExecutionRunRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * 想在你的应用中集成搜索功能？这个接口可以帮你轻松实现实时网页搜索。  ## 功能概述  UAPI Pro Search 可以根据查询内容返回更相关的搜索结果。你可以用它搜索任何关键词，也可以限定在特定网站或特定文件类型中搜索。  - **实时网页搜索**: 毫秒级响应，快速返回搜索结果 - **智能排序**: 根据查询内容返回更相关的结果 - **时间排序**: 支持按发布时间排序，获取最新内容 - **时间范围过滤**: 支持按天/周/月/年过滤结果 - **站内搜索**: 支持 `site:` 操作符，在指定网站内搜索 - **文件类型过滤**: 支持 `filetype:` 操作符，快速找到 PDF、Word 等特定格式文件       
      * 智能搜索
      */
@@ -203,7 +277,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
      * 分析敏感词
      */
     async postSensitiveWordAnalyzeRaw(requestParameters: PostSensitiveWordAnalyzeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostSensitiveWordAnalyze200Response>> {
@@ -235,7 +309,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
+     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 `label` 字段，明确区分 `sensitive` 与 `normal`。 - **分类清晰**: 返回 `category` 字段，用于标识具体风险类别。 - **置信度输出**: 返回 `confidence` 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | `results` | array | 分析结果对象的数组。 | | `results[].k` | string | 您在请求中提供的原始关键词。 | | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 | | `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 | | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 | | `total` | integer | 本次请求成功分析的关键词总数。 |       
      * 分析敏感词
      */
     async postSensitiveWordAnalyze(requestParameters: PostSensitiveWordAnalyzeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostSensitiveWordAnalyze200Response> {

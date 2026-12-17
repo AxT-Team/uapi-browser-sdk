@@ -39,13 +39,13 @@ export interface GetSocialBilibiliLiveroom200ResponseNewPendants {
      * @type {GetSocialBilibiliLiveroom200ResponseNewPendantsBadge}
      * @memberof GetSocialBilibiliLiveroom200ResponseNewPendants
      */
-    badge?: GetSocialBilibiliLiveroom200ResponseNewPendantsBadge | null;
+    badge?: GetSocialBilibiliLiveroom200ResponseNewPendantsBadge;
     /**
      * 
      * @type {GetSocialBilibiliLiveroom200ResponseNewPendantsFrame}
      * @memberof GetSocialBilibiliLiveroom200ResponseNewPendants
      */
-    frame?: GetSocialBilibiliLiveroom200ResponseNewPendantsFrame | null;
+    frame?: GetSocialBilibiliLiveroom200ResponseNewPendantsFrame;
 }
 
 /**

@@ -54,7 +54,8 @@ export const PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum = {
     Threat: 'threat',
     Porn: 'porn',
     Fraud: 'fraud',
-    Insult: 'insult'
+    Insult: 'insult',
+    Political: 'political'
 } as const;
 export type PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum = typeof PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum[keyof typeof PostSensitiveWordAnalyze200ResponseResultsInnerCategoryEnum];
 

@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 服务未就绪
  * @export
  * @interface PostTextMarkdownToPdf503ResponseOneOf
  */

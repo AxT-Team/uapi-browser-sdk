@@ -28,7 +28,7 @@ import type { PostImageOcr200Response } from 'uapi-browser-sdk-browser'
 // TODO: Update the object below with actual values
 const example = {
   "blocks": null,
-  "image": {"height":720,"width":1280},
+  "image": {"width":1280,"height":720},
   "lines": null,
   "markdown": # 快递面单
 
@@ -43,7 +43,7 @@ const example = {
   "plainText": 收件人：张三
 联系电话：13800000000,
   "raw": null,
-  "summary": {"block_count":1,"line_count":2},
+  "summary": {"line_count":2,"block_count":1},
   "text": 收件人：张三
 联系电话：13800000000,
   "timing": {"total_ms":324},

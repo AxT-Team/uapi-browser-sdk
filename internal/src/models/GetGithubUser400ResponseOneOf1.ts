@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * 
+ * 非法的作用域
  * @export
  * @interface GetGithubUser400ResponseOneOf1
  */

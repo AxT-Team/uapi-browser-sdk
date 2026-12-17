@@ -23,7 +23,7 @@ Name | Type
 `privilegeIcons` | [GetSocialQqUserinfo200ResponsePrivilegeIcons](GetSocialQqUserinfo200ResponsePrivilegeIcons.md)
 `qid` | string
 `qq` | string
-`qqLevel` | number
+`qqLevel` | any
 `regTime` | string
 `sex` | string
 `videoVipLevel` | number
@@ -57,7 +57,7 @@ const example = {
   "qid": xiaoming2024,
   "qq": 10001,
   "qqLevel": 64,
-  "regTime": 2008-03-15T10:30:00Z,
+  "regTime": 2008-03-15T10:30:00+08:00,
   "sex": 男,
   "videoVipLevel": 7,
   "vipLevel": 7,

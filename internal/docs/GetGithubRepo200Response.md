@@ -39,7 +39,7 @@ import type { GetGithubRepo200Response } from 'uapi-browser-sdk-browser'
 // TODO: Update the object below with actual values
 const example = {
   "archived": false,
-  "collaborators": [{"email":"public@example.com","login":"octocat","name":"The Octocat","url":"https://github.com/octocat"}],
+  "collaborators": [{"login":"octocat","name":"The Octocat","email":"public@example.com","url":"https://github.com/octocat"}],
   "createdAt": 2011-07-04T22:42Z,
   "defaultBranch": master,
   "defaultBranchSha": abc123...,
@@ -50,10 +50,10 @@ const example = {
   "fullName": torvalds/linux,
   "homepage": https://www.kernel.org,
   "language": C,
-  "languages": {"Assembly":2345678,"C":123456789},
+  "languages": {"C":123456789,"Assembly":2345678},
   "latestRelease": null,
   "license": GPL-2.0,
-  "maintainers": [{"email":"devA@users.noreply.github.com","login":"devA","name":"Dev A","url":"https://github.com/devA"}],
+  "maintainers": [{"login":"devA","name":"Dev A","email":"devA@users.noreply.github.com","url":"https://github.com/devA"}],
   "openIssues": 500,
   "primaryBranch": master,
   "pushedAt": 2025-09-24T12:34:56Z,

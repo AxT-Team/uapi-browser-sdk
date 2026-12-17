@@ -6,6 +6,7 @@
 
 Name | Type
 ------------ | -------------
+`keyword` | string
 `keywords` | Array&lt;string&gt;
 
 ## Example
@@ -15,7 +16,8 @@ import type { PostSensitiveWordAnalyzeRequest } from 'uapi-browser-sdk-browser'
 
 // TODO: Update the object below with actual values
 const example = {
-  "keywords": ["喵","cnm","ccb"],
+  "keyword": 喵,
+  "keywords": ["示例关键词1","示例关键词2"],
 } satisfies PostSensitiveWordAnalyzeRequest
 
 console.log(example)

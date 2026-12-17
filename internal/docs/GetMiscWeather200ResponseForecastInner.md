@@ -35,7 +35,7 @@ const example = {
   "humidity": 40,
   "precip": 0,
   "sunrise": 06:52,
-  "sunset": 1076,
+  "sunset": 17:56,
   "tempMax": 14,
   "tempMin": -1,
   "uvIndex": 5,

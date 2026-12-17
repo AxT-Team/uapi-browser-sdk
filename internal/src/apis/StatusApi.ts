@@ -15,12 +15,18 @@
 
 import * as runtime from '../runtime';
 import type {
+  GetStatusInfo200Response,
+  GetStatusOverview200Response,
   GetStatusRatelimit200Response,
   GetStatusRatelimit401Response,
   GetStatusUsage200Response,
   GetStatusUsage404Response,
 } from '../models/index';
 import {
+    GetStatusInfo200ResponseFromJSON,
+    GetStatusInfo200ResponseToJSON,
+    GetStatusOverview200ResponseFromJSON,
+    GetStatusOverview200ResponseToJSON,
     GetStatusRatelimit200ResponseFromJSON,
     GetStatusRatelimit200ResponseToJSON,
     GetStatusRatelimit401ResponseFromJSON,
@@ -30,6 +36,10 @@ import {
     GetStatusUsage404ResponseFromJSON,
     GetStatusUsage404ResponseToJSON,
 } from '../models/index';
+
+export interface GetStatusOverviewRequest {
+    days?: number;
+}
 
 export interface GetStatusRatelimitRequest {
     authorization: string;
@@ -45,7 +55,73 @@ export interface GetStatusUsageRequest {
 export class StatusApi extends runtime.BaseAPI {
 
     /**
-     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+     * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+     * 获取应用版本信息
+     */
+    async getStatusInfoRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetStatusInfo200Response>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/status/info`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetStatusInfo200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+     * 获取应用版本信息
+     */
+    async getStatusInfo(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetStatusInfo200Response> {
+        const response = await this.getStatusInfoRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+     * 获取公开状态概览
+     */
+    async getStatusOverviewRaw(requestParameters: GetStatusOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetStatusOverview200Response>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['days'] != null) {
+            queryParameters['days'] = requestParameters['days'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/status/overview`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetStatusOverview200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+     * 获取公开状态概览
+     */
+    async getStatusOverview(requestParameters: GetStatusOverviewRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetStatusOverview200Response> {
+        const response = await this.getStatusOverviewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
      * 限流状态
      */
     async getStatusRatelimitRaw(requestParameters: GetStatusRatelimitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetStatusRatelimit200Response>> {
@@ -64,6 +140,14 @@ export class StatusApi extends runtime.BaseAPI {
             headerParameters['Authorization'] = String(requestParameters['authorization']);
         }
 
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
 
         let urlPath = `/status/ratelimit`;
 
@@ -78,7 +162,7 @@ export class StatusApi extends runtime.BaseAPI {
     }
 
     /**
-     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。
+     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  > [!IMPORTANT] > 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 `Authorization: Bearer <你的API密钥>`。  > 注意：该接口在 `uapipro` 中属于 `ManagementStatus` 权限，仅限管理密钥（`Authorization: Bearer <management_key>`）调用，普通用户 API Key 无法访问。
      * 限流状态
      */
     async getStatusRatelimit(requestParameters: GetStatusRatelimitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetStatusRatelimit200Response> {

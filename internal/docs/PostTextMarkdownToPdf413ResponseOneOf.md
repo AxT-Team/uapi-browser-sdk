@@ -1,6 +1,7 @@
 
 # PostTextMarkdownToPdf413ResponseOneOf
 
+Markdown 文本过大
 
 ## Properties
 
@@ -16,8 +17,8 @@ import type { PostTextMarkdownToPdf413ResponseOneOf } from 'uapi-browser-sdk-bro
 
 // TODO: Update the object below with actual values
 const example = {
-  "code": FILE_TOO_LARGE,
-  "message": Markdown 中的图片体积过大，请换一张更小的图片再试,
+  "code": TEXT_TOO_LARGE,
+  "message": Markdown 内容不能超过 1MB,
 } satisfies PostTextMarkdownToPdf413ResponseOneOf
 
 console.log(example)

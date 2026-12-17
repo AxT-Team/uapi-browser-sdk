@@ -24,6 +24,12 @@ import { mapValues } from '../runtime';
  */
 export interface GetNetworkWhois200ResponseOneOf1 {
     /**
+     * 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+     * @type {boolean}
+     * @memberof GetNetworkWhois200ResponseOneOf1
+     */
+    registered?: boolean;
+    /**
      * 结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。
      * 有些字段会因域名注册局和隐私保护设置而有所不同噢。
      * @type {object}
@@ -49,6 +55,7 @@ export function GetNetworkWhois200ResponseOneOf1FromJSONTyped(json: any, ignoreD
     }
     return {
         
+        'registered': json['registered'] == null ? undefined : json['registered'],
         'whois': json['whois'] == null ? undefined : json['whois'],
     };
 }
@@ -64,6 +71,7 @@ export function GetNetworkWhois200ResponseOneOf1ToJSONTyped(value?: GetNetworkWh
 
     return {
         
+        'registered': value['registered'],
         'whois': value['whois'],
     };
 }
